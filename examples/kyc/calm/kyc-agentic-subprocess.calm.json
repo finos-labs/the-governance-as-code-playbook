@@ -175,7 +175,7 @@
       "requirements": [
         {
           "control-requirement-url": "https://aigf.finos.org/mitigations/MI-KYC-15",
-          "control-config-url": "../evidence/control-state.json"
+          "control-config-url": "../use-case/kyc-use-case.yaml"
         }
       ]
     },
@@ -187,7 +187,7 @@
       "requirements": [
         {
           "control-requirement-url": "https://ccc.finos.org/controls/CCC-Core-Isolation",
-          "control-config-url": "../evidence/control-state.json"
+          "control-config-url": "../use-case/kyc-use-case.yaml"
         }
       ]
     }
