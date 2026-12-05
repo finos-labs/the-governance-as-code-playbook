@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finos.org/governance-as-code-playbook/examples/kyc/controls/planned-control-requirement.schema.json",
+  "title": "Planned (Not-Yet-Implemented) Control Requirement Schema",
+  "description": "Explicitly marks a CALM control whose executable configuration schema is not yet implemented in examples/kyc/, avoiding misleading pointers to unrelated files.",
+  "type": "object",
+  "required": ["status", "reference_url", "note"],
+  "properties": {
+    "status": { "const": "not-yet-implemented" },
+    "reference_url": { "type": "string", "format": "uri" },
+    "note": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: KYC Governance Build Gate
+
+on:
+  pull_request:
+    paths:
+      - "examples/kyc/**"
+      - ".github/workflows/kyc-governance-gate.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "examples/kyc/**"
+      - ".github/workflows/kyc-governance-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-kyc-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run KYC governance validator
+        run: python3 examples/kyc/ci/validate_governance.py
+
+      - name: Run KYC governance self-tests (optimized mode -O)
+        run: python3 -O examples/kyc/ci/validate_governance.py --self-test
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate CALM 1.0 architecture with calm-cli
+        run: |
+          npx --yes @finos/calm-cli validate \
+            -a examples/kyc/calm/kyc-agentic-subprocess.calm.json \
+            --output calm-validation.json
+          python3 -c '
+          import json, sys
+          res = json.load(open("calm-validation.json", encoding="utf-8"))
+          print(json.dumps(res, indent=2))
+          if res.get("hasErrors") or res.get("hasWarnings"):
+              sys.exit(1)
+          '

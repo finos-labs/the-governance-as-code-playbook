@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finos.org/governance-as-code-playbook/examples/kyc/controls/dmn-gate-requirement.schema.json",
+  "title": "KYC Deterministic DMN Gate Control Requirement Schema",
+  "description": "Validates that a CALM control configuration referencing a deterministic DMN gate table carries hit_policy FIRST, explicit invariants, and at least one routing rule.",
+  "type": "object",
+  "required": ["decision_table_id", "hit_policy", "inputs", "outputs", "invariants", "rules"],
+  "properties": {
+    "decision_table_id": { "type": "string", "minLength": 1 },
+    "hit_policy": { "const": "FIRST" },
+    "inputs": { "type": "array", "minItems": 1 },
+    "outputs": { "type": "array", "minItems": 1 },
+    "invariants": {
+      "type": "object",
+      "required": ["no-sanctions-override", "mandatory-human-review"]
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "sanctions_match_status",
+          "customer_risk_tier",
+          "routing_decision",
+          "enforces_control"
+        ]
+      }
+    }
+  }
+}
