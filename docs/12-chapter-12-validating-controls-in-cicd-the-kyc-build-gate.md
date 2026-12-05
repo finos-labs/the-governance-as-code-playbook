@@ -52,7 +52,7 @@ The last line of that test matrix is the one worth sitting with. Chapter 9 asser
 
 Any one of these checks failing blocks the build the same way a failing unit test blocks any other software change — the pull request from Chapter 9.4 cannot merge, and the use case cannot progress to Chapter 7's Step 7 deployment. There's no special-casing between a KYC-specific control and a general one drawn from the AIGF catalog: the CI/CD integration treats them identically, which is exactly Chapter 4.1's point about compliance checks running where code already runs. Ownership follows Chapter 7.1's structure directly — Hub MLOps/DevSecOps maintains the pipeline mechanics that run these checks, while the Governance Layer (MRM) is who defines what “pass” actually means for a given control, particularly the DMN test cases a change might need to satisfy.
 
-A zero-dependency runnable implementation of this KYC build gate—covering CALM structural and boundary checks, MRM risk-to-control traceability, exhaustive DMN invariant checks, and an 8-scenario failure-path self-test suite—is provided in [`examples/kyc/`](../examples/kyc/README.md) (`python3 examples/kyc/ci/validate_governance.py` and `python3 examples/kyc/ci/validate_governance.py --self-test`).
+A zero-dependency runnable implementation of this KYC build gate—covering CALM 1.0 structural and graph-reachability checks, MRM risk-to-control traceability, contiguous DMN interval-continuity and invariant checks, and a 16-scenario failure-path self-test suite—is provided in [`examples/kyc/`](../examples/kyc/README.md) (`python3 examples/kyc/ci/validate_governance.py`, `python3 -O examples/kyc/ci/validate_governance.py --self-test`, and `calm validate`).
 
 ## 12.5 From CI/CD Gate to Deployment
 

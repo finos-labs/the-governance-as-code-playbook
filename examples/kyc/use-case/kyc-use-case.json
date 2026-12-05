@@ -1,0 +1,30 @@
+{
+  "spdx_license_identifier": "CC-BY-4.0",
+  "use_case_id": "UC-KYC-DOC-REVIEW-001",
+  "name": "Agentic KYC Document Review Assistant",
+  "version": "1.0.0",
+  "owner": "Financial Crime Compliance & Onboarding Engineering",
+  "narrative": "An agent that triages KYC documentation for new retail and corporate customers, with bounded autonomy to extract fields and check sanctions while routing all case outcomes through a deterministic decision gate.",
+  "taxonomy_classification": {
+    "agent_type": "document-processing-and-decisioning",
+    "architecture_pattern": "single-agent-with-tool-access",
+    "autonomy_level": "bounded-autonomy",
+    "tool_authority": "read-documents-and-sanctions-submit-to-gate-only",
+    "human_oversight": "hitl-on-escalation-hotl-on-autoclear",
+    "data_sensitivity": "high-pii-and-government-id",
+    "regulatory_criticality": "tier-1-aml-kyc-sanctions",
+    "external_model_dependency": true,
+    "processes_untrusted_documents": true
+  },
+  "permitted_tools": [
+    "kyc-doc-store-read",
+    "sanctions-pep-screening-read",
+    "risk-confidence-gate-submit"
+  ],
+  "prohibited_actions": [
+    "override-sanctions-hit",
+    "direct-case-queue-write",
+    "close-compliance-file",
+    "direct-core-banking-write"
+  ]
+}

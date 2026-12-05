@@ -28,7 +28,12 @@
   "outputs": [
     {
       "name": "routing_decision",
-      "allowed_values": ["auto-clear", "escalate-compliance", "escalate-senior-analyst", "escalate-analyst"]
+      "allowed_values": [
+        "auto-clear",
+        "escalate-compliance",
+        "escalate-senior-analyst",
+        "escalate-analyst"
+      ]
     }
   ],
   "invariants": {
@@ -46,7 +51,9 @@
       "rule_id": "DMN-R1",
       "sanctions_match_status": "confirmed",
       "min_confidence": 0.0,
+      "min_inclusive": true,
       "max_confidence": 1.0,
+      "max_inclusive": true,
       "customer_risk_tier": "*",
       "routing_decision": "escalate-compliance",
       "enforces_control": "no-sanctions-override"
@@ -55,7 +62,9 @@
       "rule_id": "DMN-R2",
       "sanctions_match_status": "possible",
       "min_confidence": 0.0,
+      "min_inclusive": true,
       "max_confidence": 1.0,
+      "max_inclusive": true,
       "customer_risk_tier": "*",
       "routing_decision": "escalate-senior-analyst",
       "enforces_control": "no-sanctions-override"
@@ -64,7 +73,9 @@
       "rule_id": "DMN-R3",
       "sanctions_match_status": "none",
       "min_confidence": 0.0,
-      "max_confidence": 0.949999,
+      "min_inclusive": true,
+      "max_confidence": 0.95,
+      "max_inclusive": false,
       "customer_risk_tier": "*",
       "routing_decision": "escalate-analyst",
       "enforces_control": "mandatory-human-review"
@@ -73,7 +84,9 @@
       "rule_id": "DMN-R4",
       "sanctions_match_status": "none",
       "min_confidence": 0.95,
+      "min_inclusive": true,
       "max_confidence": 1.0,
+      "max_inclusive": true,
       "customer_risk_tier": "high",
       "routing_decision": "escalate-senior-analyst",
       "enforces_control": "mandatory-human-review"
@@ -82,7 +95,9 @@
       "rule_id": "DMN-R5",
       "sanctions_match_status": "none",
       "min_confidence": 0.95,
+      "min_inclusive": true,
       "max_confidence": 1.0,
+      "max_inclusive": true,
       "customer_risk_tier": "medium",
       "routing_decision": "escalate-analyst",
       "enforces_control": "mandatory-human-review"
@@ -91,10 +106,24 @@
       "rule_id": "DMN-R6",
       "sanctions_match_status": "none",
       "min_confidence": 0.95,
+      "min_inclusive": true,
       "max_confidence": 1.0,
+      "max_inclusive": true,
       "customer_risk_tier": "low",
       "routing_decision": "auto-clear",
       "enforces_control": "mandatory-human-review"
+    },
+    {
+      "rule_id": "DMN-R7",
+      "sanctions_match_status": "*",
+      "min_confidence": null,
+      "min_inclusive": false,
+      "max_confidence": null,
+      "max_inclusive": false,
+      "customer_risk_tier": "*",
+      "routing_decision": "escalate-analyst",
+      "enforces_control": "mandatory-human-review",
+      "catch_all": true
     }
   ]
 }
