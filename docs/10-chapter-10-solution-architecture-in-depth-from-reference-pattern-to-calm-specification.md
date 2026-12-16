@@ -70,33 +70,63 @@ With the pattern selected and its gaps identified, the architecture gets express
   "relationships": [
     {
       "unique-id": "agent-calls-extraction",
-      "connects": { "source": "kyc-agentic-subprocess", "destination": "kyc-extraction-tool" },
-      "description": "Agent invokes extraction as a bounded tool call"
+      "description": "Agent invokes extraction as a bounded tool call",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "kyc-agentic-subprocess" },
+          "destination": { "node": "kyc-extraction-tool" }
+        }
+      }
     },
     {
       "unique-id": "agent-calls-sanctions",
-      "connects": { "source": "kyc-agentic-subprocess", "destination": "sanctions-lookup-tool" },
-      "description": "Agent invokes sanctions/PEP lookup as a bounded tool call"
+      "description": "Agent invokes sanctions/PEP lookup as a bounded tool call",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "kyc-agentic-subprocess" },
+          "destination": { "node": "sanctions-lookup-tool" }
+        }
+      }
     },
     {
       "unique-id": "agent-writes-case",
-      "connects": { "source": "kyc-agentic-subprocess", "destination": "kyc-case-management" },
-      "description": "Structured output (fields, confidence, match status) is written to the case record"
+      "description": "Structured output (fields, confidence, match status) is written to the case record",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "kyc-agentic-subprocess" },
+          "destination": { "node": "kyc-case-management" }
+        }
+      }
     },
     {
       "unique-id": "engine-hosts-subprocess",
-      "connects": { "source": "fluxnova-engine", "destination": "kyc-agentic-subprocess" },
-      "description": "Fluxnova engine executes and hosts the agentic ad-hoc subprocess as part of the KYC BPMN process"
+      "description": "Fluxnova engine executes and hosts the agentic ad-hoc subprocess as part of the KYC BPMN process",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fluxnova-engine" },
+          "destination": { "node": "kyc-agentic-subprocess" }
+        }
+      }
     },
     {
       "unique-id": "engine-uses-dmn",
-      "connects": { "source": "fluxnova-engine", "destination": "fluxnova-dmn-service" },
-      "description": "Engine invokes the DMN service to evaluate the risk & confidence gateway"
+      "description": "Engine invokes the DMN service to evaluate the risk & confidence gateway",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "fluxnova-engine" },
+          "destination": { "node": "fluxnova-dmn-service" }
+        }
+      }
     },
     {
       "unique-id": "agent-calls-llm",
-      "connects": { "source": "kyc-agentic-subprocess", "destination": "llm-provider" },
-      "description": "Agent sends prompts to the configured LLM provider for reasoning inside the subprocess boundary"
+      "description": "Agent sends prompts to the configured LLM provider for reasoning inside the subprocess boundary",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "kyc-agentic-subprocess" },
+          "destination": { "node": "llm-provider" }
+        }
+      }
     }
   ]
 }
@@ -118,12 +148,12 @@ This is where Chapter 9's mitigation mapping stops being prose and starts being 
           "description": "Controls derived from Chapter 9's risk shortlist and mitigation mapping",
           "requirements": [
             {
-              "control-requirement-url": "https://fsi.example/controls/schema/no-sanctions-override.json",
-              "control-config-url": "https://fsi.example/controls/config/kyc-no-sanctions-override.json"
+              "requirement-url": "https://fsi.example/controls/schema/no-sanctions-override.json",
+              "config-url": "https://fsi.example/controls/config/kyc-no-sanctions-override.json"
             },
             {
-              "control-requirement-url": "https://fsi.example/controls/schema/mandatory-human-review.json",
-              "control-config-url": "https://fsi.example/controls/config/kyc-confidence-threshold-95.json"
+              "requirement-url": "https://fsi.example/controls/schema/mandatory-human-review.json",
+              "config-url": "https://fsi.example/controls/config/kyc-confidence-threshold-95.json"
             }
           ]
         }
@@ -138,8 +168,8 @@ This is where Chapter 9's mitigation mapping stops being prose and starts being 
           "description": "Common Cloud Controls mappings for the hosting environment (Chapter 2)",
           "requirements": [
             {
-              "control-requirement-url": "https://fsi.example/controls/schema/ccc-workload-isolation.json",
-              "control-config-url": "https://fsi.example/controls/config/kyc-fluxnova-hosting.json"
+              "requirement-url": "https://fsi.example/controls/schema/ccc-workload-isolation.json",
+              "config-url": "https://fsi.example/controls/config/kyc-fluxnova-hosting.json"
             }
           ]
         }

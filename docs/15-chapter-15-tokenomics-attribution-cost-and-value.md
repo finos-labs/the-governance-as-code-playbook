@@ -28,7 +28,7 @@ This isn't a separate tracking system bolted on after the fact — it's the same
 
 Token counts are the easiest number to get and the most incomplete one to stop at. Industry cost analysis of enterprise AI deployments consistently finds that compute and inference are only about half of total AI spend — the rest is storage, networking, power and facilities, and the operational labor of running the platform. A tokenomics practice that only ever reports token counts is, in effect, reporting roughly half the bill. The full picture has three layers, and the KYC use case already has a named node for each of the first two, from Chapter 10's CALM specification:
 
-- **Token / inference cost** — the llm-provider node: a near-pure marginal cost that scales directly with case volume, exactly what Sections 13.1 through 13.3 already attribute.
+- **Token / inference cost** — the llm-provider node: a near-pure marginal cost that scales directly with case volume, exactly what Sections 15.1 through 15.3 already attribute.
 
 - **Orchestration cost** — the fluxnova-engine node. Fluxnova itself is license-free, open-source software — but running it is not free. Someone hosts the compute and storage the engine runs on, someone (Hub MLOps/DevSecOps, per Chapter 7.1) keeps it patched and scaled, and an FSI organization may choose to pay a FINOS-affiliated service provider (Chapter 8.2) for a support contract. Unlike token cost, this is closer to a fixed cost: it scales with infrastructure capacity, not with how many KYC cases ran this month.
 
@@ -78,8 +78,8 @@ Everything in Chapters 9 and 10 established a pattern: a risk gets a control, a 
           "description": "Token budget ceiling for this use case, reviewed quarterly against Section 15.6's actuals",
           "requirements": [
             {
-              "control-requirement-url": "https://fsi.example/controls/schema/token-budget-ceiling.json",
-              "control-config-url": "https://fsi.example/controls/config/kyc-token-budget-2026q3.json"
+              "requirement-url": "https://fsi.example/controls/schema/token-budget-ceiling.json",
+              "config-url": "https://fsi.example/controls/config/kyc-token-budget-2026q3.json"
             }
           ]
         }
@@ -94,8 +94,8 @@ Everything in Chapters 9 and 10 established a pattern: a risk gets a control, a 
           "description": "Shared-infrastructure hosting and support cost, amortized across every use case this engine runs",
           "requirements": [
             {
-              "control-requirement-url": "https://fsi.example/controls/schema/shared-infra-allocation.json",
-              "control-config-url": "https://fsi.example/controls/config/fluxnova-hosting-allocation-2026q3.json"
+              "requirement-url": "https://fsi.example/controls/schema/shared-infra-allocation.json",
+              "config-url": "https://fsi.example/controls/config/fluxnova-hosting-allocation-2026q3.json"
             }
           ]
         }
