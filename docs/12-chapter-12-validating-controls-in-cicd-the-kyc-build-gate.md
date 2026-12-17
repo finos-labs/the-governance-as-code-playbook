@@ -19,7 +19,7 @@ Everything Chapters 9 through 11 produced is a claim: a claim that the CALM file
 What this looks like running, for the KYC use case specifically:
 
 ```
-$ calm validate kyc-agentic-subprocess.calm.json
+$ calm validate -a kyc-agentic-subprocess.calm.json
 ✓ All nodes declared (4 business nodes, 3 infrastructure nodes)
 ✓ All relationships reference declared nodes
 ✓ No undeclared relationship — agent's reachable surface matches
