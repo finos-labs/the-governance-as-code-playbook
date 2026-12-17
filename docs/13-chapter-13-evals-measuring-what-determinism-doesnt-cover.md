@@ -83,7 +83,7 @@ That failure is a genuinely useful one to catch here rather than in production: 
 This slots into Chapter 12's build gate as a third check, alongside CALM structural validation and the DMN test matrix — not a separate pipeline, the same one:
 
 ```
-$ calm validate kyc-agentic-subprocess.calm.json
+$ calm validate -a kyc-agentic-subprocess.calm.json
 ✓ All nodes declared, all relationships reference declared nodes
  
 $ fluxnova dmn-test kyc-risk-confidence.dmn --cases dmn-test-cases.json

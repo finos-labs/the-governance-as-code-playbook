@@ -34,13 +34,23 @@ A minimal CALM fragment starts with the nodes and the relationships between them
   "relationships": [
     {
       "unique-id": "agent-calls-greeting-tool",
-      "connects": { "source": "hello-world-agent", "destination": "greeting-tool" },
-      "description": "Agent invokes greeting composition as a bounded tool call"
+      "description": "Agent invokes greeting composition as a bounded tool call",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "hello-world-agent" },
+          "destination": { "node": "greeting-tool" }
+        }
+      }
     },
     {
       "unique-id": "agent-writes-log",
-      "connects": { "source": "hello-world-agent", "destination": "interaction-log" },
-      "description": "Agent's output is written to the interaction log"
+      "description": "Agent's output is written to the interaction log",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "hello-world-agent" },
+          "destination": { "node": "interaction-log" }
+        }
+      }
     }
   ]
 }
@@ -62,8 +72,8 @@ Controls attach directly to a node, pairing a requirement (what must be true) wi
           "description": "Controls governing what the agent is permitted to output",
           "requirements": [
             {
-              "control-requirement-url": "https://example.org/controls/schema/no-restricted-languages.json",
-              "control-config-url": "https://example.org/controls/config/hello-world-allowed-languages.json"
+              "requirement-url": "https://example.org/controls/schema/no-restricted-languages.json",
+              "config-url": "https://example.org/controls/config/hello-world-allowed-languages.json"
             }
           ]
         }
